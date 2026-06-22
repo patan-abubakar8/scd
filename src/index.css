@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #ffffff;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6b7280;
+  --color-border: #ede8df;
+  --color-card-bg: #ffffff;
+  --color-modal-bg: #ffffff;
+  --color-input-bg: #fafaf8;
+  --color-input-border: #e8e4dc;
+}
+
+html.dark {
+  --color-bg: #0d0d0d;
+  --color-text-primary: #f3f4f6;
+  --color-text-secondary: #9ca3af;
+  --color-border: #222222;
+  --color-card-bg: #161616;
+  --color-modal-bg: #161616;
+  --color-input-bg: #1f1f1f;
+  --color-input-border: #2d2d2d;
+}
+
+@theme {
+  --color-gold: #b8972e;
+  --color-gold-hover: #a07d22;
+  --color-black: #111111;
+  --color-white: #ffffff;
+  
+  --color-bg: var(--color-bg);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-border: var(--color-border);
+  --color-card-bg: var(--color-card-bg);
+  --color-modal-bg: var(--color-modal-bg);
+  --color-input-bg: var(--color-input-bg);
+  --color-input-border: var(--color-input-border);
+  
+  --font-sans: 'Montserrat', system-ui, sans-serif;
+  --font-heading: 'Montserrat', system-ui, sans-serif;
+  
+  --shadow-card-hover: 0 10px 28px rgba(184, 151, 46, 0.14);
+  --shadow-collage-hover: 0 20px 25px -5px rgb(0 0 0 / 0.2), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* ─── Consistent Section Heading System ─────────────────────────────────── */
+  .section-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+  }
+
+  .section-heading {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 800;
+    color: var(--color-text-primary);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  /* ─── Circular arrow icon ────────────────────────────────────────────────── */
+  .arrow-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .arrow-circle-gold {
+    background: var(--color-gold);
+    color: #fff;
+  }
+
+  .arrow-circle-dark {
+    background: #111;
+    color: #fff;
+  }
+
+  a:hover .arrow-circle,
+  button:hover .arrow-circle {
+    transform: translateX(2px);
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+    user-select: none;
+  }
+}
