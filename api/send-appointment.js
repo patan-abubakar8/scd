@@ -5,16 +5,16 @@ const BREVO_API_URL = 'https://api.brevo.com/v3/smtp/email';
 const OWNER_EMAIL = 'patan.abubakar.2002@gmail.com';
 const SENDER_NAME = 'Super Ceiling Decorations';
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
 
   const body = req.body;
   if (!body) return res.status(400).json({ message: 'Missing request body' });
 
   const payload = {
-    sender: { name: SENDER_NAME, email: OWNER_EMAIL },
-    to: [{ email: OWNER_EMAIL, name: 'Abu Bakar' }],
-    subject: `📅 New Appointment Request — ${body.name || 'Unknown'}`,
+    sender: body.sender || { name: SENDER_NAME, email: OWNER_EMAIL },
+    to: body.to || [{ email: OWNER_EMAIL, name: 'Abu Bakar' }],
+    subject: body.subject || `📅 New Appointment Request — ${body.name || 'Unknown'}`,
     htmlContent: body.htmlContent || buildEmailHtml(body),
   };
 
@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
   } catch (err) {
     return res.status(500).json({ message: 'Network error', error: String(err) });
   }
-};
+}
 
 function buildEmailHtml(data = {}) {
   const escapeHtml = (str = '') => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
