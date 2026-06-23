@@ -4,8 +4,6 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
 ## React Compiler
 
@@ -71,3 +69,10 @@ export default defineConfig([
   },
 ])
 ```
+## Vercel deployment
+
+- Add the serverless function `api/send-appointment.js` (already included) to forward emails to Brevo.
+- In the Vercel dashboard for your project, add an environment variable named `BREVO_API_KEY` with your Brevo SMTP/API key.
+- Deploy the project to Vercel (root should include the `api` folder). The frontend will POST to `/api/send-appointment` and the function will call Brevo securely server-side.
+
+Local testing: you can run `vercel dev` (requires Vercel CLI) and set `BREVO_API_KEY` in your local environment before testing.

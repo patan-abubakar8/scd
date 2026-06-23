@@ -1,8 +1,8 @@
-// ─── Brevo Transactional Email Service ────────────────────────────────────────
-// Uses the Brevo v3 REST API (SMTP key doubles as API key for this endpoint).
+// ─── Transactional Email (via serverless) ────────────────────────────────────
+// This frontend calls a serverless endpoint at `/api/send-appointment` which
+// performs the request to Brevo using a server-side `BREVO_API_KEY` env var.
 
-const BREVO_API_URL = 'https://api.brevo.com/v3/smtp/email';
-const BREVO_API_KEY = import.meta.env.VITE_BREVO_API_KEY || '';
+const BREVO_API_URL = '/api/send-appointment';
 const OWNER_EMAIL = 'patan.abubakar.2002@gmail.com';
 const SENDER_NAME = 'Super Ceiling Decorations';
 
@@ -35,7 +35,6 @@ export const sendAppointmentEmail = async (
       method: 'POST',
       headers: {
         'accept': 'application/json',
-        'api-key': BREVO_API_KEY,
         'content-type': 'application/json',
       },
       body: JSON.stringify(payload),
