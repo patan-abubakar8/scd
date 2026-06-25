@@ -12,7 +12,17 @@ import { ProductsPage } from './components/products/ProductsPage';
 import { ContactPage } from './components/contact/ContactPage';
 
 function App() {
-  const [currentPath, setCurrentPath] = useState(window.location.hash || '#home');
+  const [currentPath, setCurrentPath] = useState(() => {
+    const hash = window.location.hash;
+    if (hash) return hash.toLowerCase();
+    const path = window.location.pathname;
+    if (path && path !== '/') {
+      const parsedHash = '#' + path.replace(/^\//, '').toLowerCase();
+      window.location.hash = parsedHash;
+      return parsedHash;
+    }
+    return '#home';
+  });
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('theme');
     if (saved === 'dark' || saved === 'light') return saved;
@@ -31,7 +41,7 @@ function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      setCurrentPath(window.location.hash || '#home');
+      setCurrentPath((window.location.hash || '#home').toLowerCase());
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', handleHashChange);
