@@ -3,14 +3,10 @@ import { JourneySection } from './JourneySection';
 import { MissionVisionSection } from './MissionVisionSection';
 import { ArchitectSection } from './ArchitectSection';
 
-interface IAboutPageProps {
-  onBookAppointment?: () => void;
-}
-
-export const AboutPage = ({ onBookAppointment }: IAboutPageProps) => {
+export const AboutPage = () => {
   return (
     <div className="w-full bg-bg">
-      <AboutHeroSection onBookAppointment={onBookAppointment} />
+      <AboutHeroSection />
       <JourneySection />
       <MissionVisionSection />
       <ArchitectSection />

@@ -10,11 +10,9 @@ import { AboutPage } from './components/about/AboutPage';
 import { ServicePage } from './components/servicepage/ServicePage';
 import { ProductsPage } from './components/products/ProductsPage';
 import { ContactPage } from './components/contact/ContactPage';
-import { AppointmentModal } from './components/ui/AppointmentModal';
 
 function App() {
   const [currentPath, setCurrentPath] = useState(window.location.hash || '#home');
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('theme');
     if (saved === 'dark' || saved === 'light') return saved;
@@ -44,20 +42,16 @@ function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
-
   return (
     <div className="app bg-bg text-text-primary min-h-screen transition-colors duration-300">
       <Header 
         currentPath={currentPath} 
-        onBookAppointment={openModal} 
         theme={theme} 
         onToggleTheme={toggleTheme} 
       />
       <main>
         {currentPath === '#about' ? (
-          <AboutPage onBookAppointment={openModal} />
+          <AboutPage />
         ) : currentPath === '#services' ? (
           <ServicePage />
         ) : currentPath === '#products' ? (
@@ -66,7 +60,7 @@ function App() {
           <ContactPage />
         ) : (
           <>
-            <HeroSection onBookAppointment={openModal} />
+            <HeroSection />
             <StatsSection />
             <ServicesSection />
             <AboutSection />
@@ -75,9 +69,6 @@ function App() {
         )}
       </main>
       <Footer />
-
-      {/* Global appointment modal — shared across all triggers */}
-      <AppointmentModal isOpen={isModalOpen} onClose={closeModal} />
     </div>
   );
 }

@@ -12,18 +12,12 @@ const navLinks: INavLink[] = [
 
 interface IHeaderProps {
   currentPath?: string;
-  onBookAppointment: () => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 }
 
-export const Header = ({ currentPath = '#home', onBookAppointment, theme, onToggleTheme }: IHeaderProps) => {
+export const Header = ({ currentPath = '#home', theme, onToggleTheme }: IHeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const handleBook = () => {
-    setIsMenuOpen(false);
-    onBookAppointment();
-  };
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -84,14 +78,8 @@ export const Header = ({ currentPath = '#home', onBookAppointment, theme, onTogg
           </ul>
         </nav>
 
-        {/* Right side: Book button (desktop) + icon links */}
+        {/* Right side: icon links */}
         <div className="flex items-center justify-end gap-1.5 sm:gap-2 md:gap-3 z-20">
-          <button
-            onClick={handleBook}
-            className="hidden lg:inline-flex items-center gap-2 bg-text-primary text-bg py-2.5 px-5 rounded-[6px] text-sm font-semibold transition-all duration-200 hover:bg-gold hover:text-white"
-          >
-            Book Appointment
-          </button>
 
           {/* Theme Switcher (desktop only) */}
           <button
@@ -194,12 +182,6 @@ export const Header = ({ currentPath = '#home', onBookAppointment, theme, onTogg
             </button>
           </div>
 
-          <button
-            onClick={handleBook}
-            className="w-full bg-text-primary text-bg py-3 rounded-[6px] text-base font-semibold transition-all hover:bg-gold hover:text-white shadow-none"
-          >
-            Book Free Appointment
-          </button>
         </div>
       </div>
     </>
